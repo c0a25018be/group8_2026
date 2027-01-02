@@ -1,113 +1,180 @@
 <root>
-    <BehaviorTree ID="check_green_three_spots">
+    <BehaviorTree ID="test_group8">
         <Sequence name="main">
 
-            <!-- ================= スポット1（左） ================= -->
-            <SetDetector name="set_green_spot1" func_name="my_dtcs.d_defective_spot1" id="None"/>
-            <RetryUntilSuccessful name="goto_spot1_with_interrupt" num_attempts="3">
-                <Sequence name="try_reach_spot1">
-                    <!-- 目的地をセットして移動 -->
-                    <SetDestination name="set_spot1" value="[(-4.37, 4.25, 1.57)]"/>
-                    <GoToPose name="move_to_spot1"/>
+            <!-- ================= スポット1：1回目 ================= -->
+            <SetDetector name="set_detector_s1_1" func_name="test_group8.d_defective_spot1" id="None"/>
+            <SetDestination name="set_spot1_1" value="[(-4.37, 4.50, 90)]"/>
+            <GoToPose name="move_to_spot1_1"/>
 
-                    <!-- 到着後に監視して見つけたら拾って運ぶ -->
-                    <Fallback name="check_if_found_s1">
-                        <Sequence name="interrupt_and_pick_s1">
-                            <Watch name="confirm_green_s1"/>
-                            <GetObjFront name="get_front_s1"/>
-                            <GoToPose name="move_to_obj_s1"/>
-                            <Open name="open_s1"/>
-                            <Pick name="pick_s1"/>
-                            <ObjectLocation name="loc_s1"/>
-                            <Shift name="shift_s1" target="[0.25]"/>
-                            <Sleep name="sleep_s1" time="[3]"/>
-                            <Fit2 name="fit2_s1" distance="[0.25]"/>
-                            <Close name="close_s1"/>
-                            <PickUp name="pickup_s1"/>
+            <Selector name="check_if_found_s1_1">
+                <Sequence name="interrupt_and_pick_s1_1">
+                    <Watch name="confirm_s1_1"/>
+                    <Face name="face_s1_1"/>
+                    <Open name="open_s1_1"/>
+                    <Pick name="pick_s1_1"/>
+                    <Walk name="walk_to_grab_s1_1" distance="[0.50]"/>
+                    <Fit2 name="fit2_s1_1" distance="[0.175]"/>
+                    <Sleep name="sleep_pick_s1_1" time="[1]"/>
+                    <Close name="close_s1_1"/>
+                    <Sleep name="sleep_close_s1_1" time="[1]"/>
+                    <PickUp name="pickup_s1_1"/>
 
-                            <!-- 不良品置き場（下の部屋）へ運ぶ -->
-                            <SetDestination name="set_goal_s1" value="[(-1.05, -2.50, -1.57)]"/>
-                            <GoToPose name="move_to_goal_s1"/>
-                            <Open name="open_goal_s1"/>
-                            <Place name="place_s1"/>
-                            <ArmHome name="home_s1"/>
-
-                            <!-- 回収できたので再度スポット1へ移動させる -->
-                            <AlwaysFailure name="need_resume_spot1"/>
-                        </Sequence>
-                        <!-- 未検出＝無事にスポット1完了 -->
-                        <AlwaysSuccess name="arrived_spot1"/>
-                    </Fallback>
+                    <SetDestination name="set_goal_s1_1" value="[(-1.05, -2.50, -90)]"/>
+                    <GoToPose name="move_to_goal_s1_1"/>
+                    <Place name="place_s1_1"/>
+                    <ArmHome name="home_s1_1"/>
                 </Sequence>
-            </RetryUntilSuccessful>
-
-            <!-- ================= スポット2（中央） ================= -->
-            <SetDetector name="set_green_spot2" func_name="my_dtcs.d_defective_spot2" id="None"/>
-            <RetryUntilSuccessful name="goto_spot2_with_interrupt" num_attempts="3">
-                <Sequence name="try_reach_spot2">
-                    <SetDestination name="set_spot2" value="[(-0.34, 4.02, 1.57)]"/>
-                    <GoToPose name="move_to_spot2"/>
-
-                    <Fallback name="check_if_found_s2">
-                        <Sequence name="interrupt_and_pick_s2">
-                            <Watch name="confirm_green_s2"/>
-                            <GetObjFront name="get_front_s2"/>
-                            <GoToPose name="move_to_obj_s2"/>
-                            <Open name="open_s2"/>
-                            <Pick name="pick_s2"/>
-                            <ObjectLocation name="loc_s2"/>
-                            <Shift name="shift_s2" target="[0.25]"/>
-                            <Sleep name="sleep_s2" time="[3]"/>
-                            <Fit2 name="fit2_s2" distance="[0.25]"/>
-                            <Close name="close_s2"/>
-                            <PickUp name="pickup_s2"/>
-
-                            <SetDestination name="set_goal_s2" value="[(-1.05, -2.50, -1.57)]"/>
-                            <GoToPose name="move_to_goal_s2"/>
-                            <Open name="open_goal_s2"/>
-                            <Place name="place_s2"/>
-                            <ArmHome name="home_s2"/>
-
-                            <AlwaysFailure name="need_resume_spot2"/>
-                        </Sequence>
-                        <AlwaysSuccess name="arrived_spot2"/>
-                    </Fallback>
+                <Sequence name="skip_s1_1">
+                    <ArmHome name="home_skip_s1_1"/>
+                    <Sleep name="sleep_skip_s1_1" time="[1]"/>
                 </Sequence>
-            </RetryUntilSuccessful>
+            </Selector>
 
-            <!-- ================= スポット3（右） ================= -->
-            <SetDetector name="set_green_spot3" func_name="my_dtcs.d_defective_spot3" id="None"/>
-            <RetryUntilSuccessful name="goto_spot3_with_interrupt" num_attempts="3">
-                <Sequence name="try_reach_spot3">
-                    <SetDestination name="set_spot3" value="[(3.64, 3.91, 1.57)]"/>
-                    <GoToPose name="move_to_spot3"/>
+            <!-- ================= スポット1：2回目 ================= -->
+            <SetDetector name="set_detector_s1_2" func_name="test_group8.d_defective_spot1" id="None"/>
+            <SetDestination name="set_spot1_2" value="[(-4.37, 4.50, 90)]"/>
+            <GoToPose name="move_to_spot1_2"/>
 
-                    <Fallback name="check_if_found_s3">
-                        <Sequence name="interrupt_and_pick_s3">
-                            <Watch name="confirm_green_s3"/>
-                            <GetObjFront name="get_front_s3"/>
-                            <GoToPose name="move_to_obj_s3"/>
-                            <Open name="open_s3"/>
-                            <Pick name="pick_s3"/>
-                            <ObjectLocation name="loc_s3"/>
-                            <Shift name="shift_s3" target="[0.25]"/>
-                            <Sleep name="sleep_s3" time="[3]"/>
-                            <Fit2 name="fit2_s3" distance="[0.25]"/>
-                            <Close name="close_s3"/>
-                            <PickUp name="pickup_s3"/>
+            <Selector name="check_if_found_s1_2">
+                <Sequence name="interrupt_and_pick_s1_2">
+                    <Watch name="confirm_s1_2"/>
+                    <Face name="face_s1_2"/>
+                    <Open name="open_s1_2"/>
+                    <Pick name="pick_s1_2"/>
+                    <Walk name="walk_to_grab_s1_2" distance="[0.50]"/>
+                    <Fit2 name="fit2_s1_2" distance="[0.175]"/>
+                    <Sleep name="sleep_pick_s1_2" time="[1]"/>
+                    <Close name="close_s1_2"/>
+                    <Sleep name="sleep_close_s1_2" time="[1]"/>
+                    <PickUp name="pickup_s1_2"/>
 
-                            <SetDestination name="set_goal_s3" value="[(-1.05, -2.50, -1.57)]"/>
-                            <GoToPose name="move_to_goal_s3"/>
-                            <Open name="open_goal_s3"/>
-                            <Place name="place_s3"/>
-                            <ArmHome name="home_s3"/>
-
-                            <AlwaysFailure name="need_resume_spot3"/>
-                        </Sequence>
-                        <AlwaysSuccess name="arrived_spot3"/>
-                    </Fallback>
+                    <SetDestination name="set_goal_s1_2" value="[(-1.05, -2.50, -90)]"/>
+                    <GoToPose name="move_to_goal_s1_2"/>
+                    <Place name="place_s1_2"/>
+                    <ArmHome name="home_s1_2"/>
                 </Sequence>
-            </RetryUntilSuccessful>
+                <Sequence name="skip_s1_2">
+                    <ArmHome name="home_skip_s1_2"/>
+                    <Sleep name="sleep_skip_s1_2" time="[1]"/>
+                </Sequence>
+            </Selector>
+
+            <!-- ================= スポット2：1回目 ================= -->
+            <SetDetector name="set_detector_s2_1" func_name="test_group8.d_defective_spot2" id="None"/>
+            <SetDestination name="set_spot2_1" value="[(-0.34, 4.50, 90)]"/>
+            <GoToPose name="move_to_spot2_1"/>
+
+            <Selector name="check_if_found_s2_1">
+                <Sequence name="interrupt_and_pick_s2_1">
+                    <Watch name="confirm_s2_1"/>
+                    <Face name="face_s2_1"/>
+                    <Open name="open_s2_1"/>
+                    <Pick name="pick_s2_1"/>
+                    <Walk name="walk_to_grab_s2_1" distance="[0.50]"/>
+                    <Fit2 name="fit2_s2_1" distance="[0.175]"/>
+                    <Sleep name="sleep_pick_s2_1" time="[1]"/>
+                    <Close name="close_s2_1"/>
+                    <Sleep name="sleep_close_s2_1" time="[1]"/>
+                    <PickUp name="pickup_s2_1"/>
+
+                    <SetDestination name="set_goal_s2_1" value="[(-1.05, -2.50, -90)]"/>
+                    <GoToPose name="move_to_goal_s2_1"/>
+                    <Place name="place_s2_1"/>
+                    <ArmHome name="home_s2_1"/>
+                </Sequence>
+                <Sequence name="skip_s2_1">
+                    <ArmHome name="home_skip_s2_1"/>
+                    <Sleep name="sleep_skip_s2_1" time="[1]"/>
+                </Sequence>
+            </Selector>
+
+            <!-- ================= スポット2：2回目 ================= -->
+            <SetDetector name="set_detector_s2_2" func_name="test_group8.d_defective_spot2" id="None"/>
+            <SetDestination name="set_spot2_2" value="[(-0.34, 4.50, 90)]"/>
+            <GoToPose name="move_to_spot2_2"/>
+
+            <Selector name="check_if_found_s2_2">
+                <Sequence name="interrupt_and_pick_s2_2">
+                    <Watch name="confirm_s2_2"/>
+                    <Face name="face_s2_2"/>
+                    <Open name="open_s2_2"/>
+                    <Pick name="pick_s2_2"/>
+                    <Walk name="walk_to_grab_s2_2" distance="[0.50]"/>
+                    <Fit2 name="fit2_s2_2" distance="[0.175]"/>
+                    <Sleep name="sleep_pick_s2_2" time="[1]"/>
+                    <Close name="close_s2_2"/>
+                    <Sleep name="sleep_close_s2_2" time="[1]"/>
+                    <PickUp name="pickup_s2_2"/>
+
+                    <SetDestination name="set_goal_s2_2" value="[(-1.05, -2.50, -90)]"/>
+                    <GoToPose name="move_to_goal_s2_2"/>
+                    <Place name="place_s2_2"/>
+                    <ArmHome name="home_s2_2"/>
+                </Sequence>
+                <Sequence name="skip_s2_2">
+                    <ArmHome name="home_skip_s2_2"/>
+                    <Sleep name="sleep_skip_s2_2" time="[1]"/>
+                </Sequence>
+            </Selector>
+
+            <!-- ================= スポット3：1回目 ================= -->
+            <SetDetector name="set_detector_s3_1" func_name="test_group8.d_defective_spot3" id="None"/>
+            <SetDestination name="set_spot3_1" value="[(3.64, 4.50, 90)]"/>
+            <GoToPose name="move_to_spot3_1"/>
+
+            <Selector name="check_if_found_s3_1">
+                <Sequence name="interrupt_and_pick_s3_1">
+                    <Watch name="confirm_s3_1"/>
+                    <Face name="face_s3_1"/>
+                    <Open name="open_s3_1"/>
+                    <Pick name="pick_s3_1"/>
+                    <Walk name="walk_to_grab_s3_1" distance="[0.50]"/>
+                    <Fit2 name="fit2_s3_1" distance="[0.175]"/>
+                    <Sleep name="sleep_pick_s3_1" time="[1]"/>
+                    <Close name="close_s3_1"/>
+                    <Sleep name="sleep_close_s3_1" time="[1]"/>
+                    <PickUp name="pickup_s3_1"/>
+
+                    <SetDestination name="set_goal_s3_1" value="[(-1.05, -2.50, -90)]"/>
+                    <GoToPose name="move_to_goal_s3_1"/>
+                    <Place name="place_s3_1"/>
+                    <ArmHome name="home_s3_1"/>
+                </Sequence>
+                <Sequence name="skip_s3_1">
+                    <ArmHome name="home_skip_s3_1"/>
+                    <Sleep name="sleep_skip_s3_1" time="[1]"/>
+                </Sequence>
+            </Selector>
+
+            <!-- ================= スポット3：2回目 ================= -->
+            <SetDetector name="set_detector_s3_2" func_name="test_group8.d_defective_spot3" id="None"/>
+            <SetDestination name="set_spot3_2" value="[(3.95, 4.30, 90)]"/>
+            <GoToPose name="move_to_spot3_2"/>
+
+            <Selector name="check_if_found_s3_2">
+                <Sequence name="interrupt_and_pick_s3_2">
+                    <Watch name="confirm_s3_2"/>
+                    <Face name="face_s3_2"/>
+                    <Open name="open_s3_2"/>
+                    <Pick name="pick_s3_2"/>
+                    <Walk name="walk_to_grab_s3_2" distance="[0.50]"/>
+                    <Fit2 name="fit2_s3_2" distance="[0.175]"/>
+                    <Sleep name="sleep_pick_s3_2" time="[1]"/>
+                    <Close name="close_s3_2"/>
+                    <Sleep name="sleep_close_s3_2" time="[1]"/>
+                    <PickUp name="pickup_s3_2"/>
+
+                    <SetDestination name="set_goal_s3_2" value="[(-1.05, -2.50, -90)]"/>
+                    <GoToPose name="move_to_goal_s3_2"/>
+                    <Place name="place_s3_2"/>
+                    <ArmHome name="home_s3_2"/>
+                </Sequence>
+                <Sequence name="skip_s3_2">
+                    <ArmHome name="home_skip_s3_2"/>
+                    <Sleep name="sleep_skip_s3_2" time="[1]"/>
+                </Sequence>
+            </Selector>
 
         </Sequence>
     </BehaviorTree>
