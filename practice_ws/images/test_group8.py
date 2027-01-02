@@ -48,3 +48,4 @@ def d_defective(img):
     return best
 
 d_defective_spot1 = d_defective_spot2 = d_defective_spot3 = d_defective
+
